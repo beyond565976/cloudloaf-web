@@ -8,10 +8,28 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232e848d'/%3E%3Cellipse cx='32' cy='34' rx='20' ry='11' fill='%23f3b34c' transform='rotate(-14 32 34)'/%3E%3C/svg%3E"
     />
     <title>云上面包屋 · Cloudloaf</title>
-    <script type="module" crossorigin src="/cloudloaf-web/assets/index-3PhFuVkj.js"></script>
+    <script type="module" crossorigin src="/cloudloaf-web/assets/index-CIe03Hhj.js"></script>
     <link rel="stylesheet" crossorigin href="/cloudloaf-web/assets/index-DbQvZVzR.css">
   </head>
   <body>
+    <style>
+      #splash { position:fixed; inset:0; z-index:2147483647; display:grid; place-items:center; align-content:center;
+        background:radial-gradient(ellipse at 50% 42%, #fff9e7, #ffe1ad 78%); color:#854325; font:15px/1.6 system-ui,sans-serif }
+      #splash svg { width:104px; height:104px; margin-bottom:18px; color:#db792b; animation:splashMotion 1.5s ease-in-out infinite alternate }
+      #splash strong { font-size:clamp(22px,6vw,32px); letter-spacing:.08em; margin-bottom:8px }
+      #splash a { position:absolute; top:calc(50% + 120px); color:inherit; visibility:hidden; animation:splashRetry 0s 15s forwards }
+      @keyframes splashMotion { to { transform:translateY(-7px) } }
+      @keyframes splashRetry { to { visibility:visible } }
+      @media (prefers-reduced-motion: reduce) { #splash svg { animation:none } }
+    </style>
+    <div id="splash" role="status">
+      <svg viewBox="0 0 100 100" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <path fill="#ffc361" d="M24 75V57C3 43 24 21 35 28Q50 12 65 28C76 21 97 43 76 57V75Q50 82 24 75Z"/><path stroke="#fff4ce" d="M37 38l-4 8m19-12-5 10m20-6-4 8"/><path stroke="#854325" d="M40 58v2m20-2v2"/>
+      </svg>
+      <strong>云上面包屋</strong>
+      <span>正在烘烤云朵面包…</span>
+      <a href="">加载太久？重新打开</a>
+    </div>
     <div id="app">
       <canvas id="scene-canvas"></canvas>
 
