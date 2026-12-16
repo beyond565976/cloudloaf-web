@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232e848d'/%3E%3Cellipse cx='32' cy='34' rx='20' ry='11' fill='%23f3b34c' transform='rotate(-14 32 34)'/%3E%3C/svg%3E"
+    />
+    <title>云上面包屋 · Cloudloaf</title>
+    <script type="module" crossorigin src="/cloudloaf-web/assets/index-3PhFuVkj.js"></script>
+    <link rel="stylesheet" crossorigin href="/cloudloaf-web/assets/index-DbQvZVzR.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas"></canvas>
+
+      <!-- Minimal Storybook HUD -->
+      <div id="hud">
+        <header class="hud-top">
+          <div class="brand-card">
+            <div class="brand-icon" aria-hidden="true">🥐</div>
+            <div class="brand-text">
+              <h1>云上面包屋</h1>
+              <span class="brand-sub">Cloudloaf · 云端烘焙微缩箱庭</span>
+            </div>
+            <div class="loaf-counter" title="已出炉面包数">
+              <span class="counter-label">已出炉</span>
+              <strong id="baked-count">0</strong>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <button id="btn-mood" class="tool-btn" title="切换天光氛围">
+              <span class="tool-dot"></span>
+              <span id="mood-label">晨曦金辉</span>
+            </button>
+            <button id="btn-camera" class="tool-btn" title="切换观赏机位">
+              <span id="camera-label">全景视角</span>
+            </button>
+            <button id="btn-sound" class="tool-btn icon-only" title="音效开关" aria-label="音效开关">
+              🔊
+            </button>
+            <button id="btn-hide-ui" class="tool-btn icon-only" title="隐藏界面（欣赏模式）" aria-label="隐藏界面">
+              👁
+            </button>
+          </div>
+        </header>
+
+        <!-- Contextual world hint toast -->
+        <div id="toast" class="toast" aria-live="polite"></div>
+
+        <!-- Hover tooltip near cursor -->
+        <div id="hover-tip" class="hover-tip hidden"></div>
+
+        <!-- Bottom Baking Dock -->
+        <footer class="hud-bottom">
+          <div class="baking-dock">
+            <div class="recipe-strip" role="radiogroup" aria-label="选择面包配方">
+              <button class="recipe-btn active" data-recipe="croissant" title="黄金羊角包">
+                <span class="recipe-emoji">🥐</span>
+                <span class="recipe-name">羊角包</span>
+              </button>
+              <button class="recipe-btn" data-recipe="boule" title="云朵欧包">
+                <span class="recipe-emoji">🍞</span>
+                <span class="recipe-name">云朵欧包</span>
+              </button>
+              <button class="recipe-btn" data-recipe="brioche" title="莓果布里欧修">
+                <span class="recipe-emoji">🧁</span>
+                <span class="recipe-name">布里欧修</span>
+              </button>
+              <button class="recipe-btn" data-recipe="cinnamon" title="肉桂奶油卷">
+                <span class="recipe-emoji">🌀</span>
+                <span class="recipe-name">肉桂卷</span>
+              </button>
+            </div>
+
+            <div class="action-cluster">
+              <div class="progress-wrap" id="bake-progress-wrap">
+                <div class="progress-track">
+                  <div class="progress-fill" id="bake-progress-fill"></div>
+                </div>
+                <span class="progress-text" id="bake-status-text">点击揉面台或下方按钮开始揉面</span>
+              </div>
+              <button id="btn-primary-action" class="primary-btn">
+                <span id="primary-btn-label">开始揉面</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="controls-hint">
+            左键拖拽旋转 · 滚轮缩放 · 点击 3D 揉面台 / 烤炉 / 风箱 / 风车直接互动
+          </div>
+        </footer>
+      </div>
+
+      <button id="btn-show-ui" class="show-ui-fab hidden" title="恢复界面">
+        恢复界面
+      </button>
+    </div>
+
+  </body>
+</html>
